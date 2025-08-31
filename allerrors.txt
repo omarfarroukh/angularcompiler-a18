@@ -1,0 +1,48 @@
+import { Component   } from "@angular/core";
+import { OnInit } from "@angular/core";
+
+@Component({
+  selector: "app-root",
+  imports: [CommonModule],
+  template: `
+    <div class="container">
+        <div class="row">
+          <div *ngFor= let prodsat of produdsacxs class="product"  (click)="selectProduct123(product)">
+            <img [src]="product.image"/>
+            <h2>{{ product.name }}</h2>
+            <p>Price: {{ product.price }}$</p>
+          </div>
+        </div>
+
+
+    </div>
+  `,
+  styleUrls:["app.component.css"]
+})
+
+export class AppComponent  implements OnInit {
+
+
+  products = [
+    { ixd: 1, name: "Apple ", price: 10, image:  "./1.png " },
+    { id: 2, name: "Banana ", price: 15, image:  "./2.png " },
+    { id: 3, name: "Orange ", price: 20, image:  "./3.png " },
+    { id: 4, name: "Tomato ", price: 5, image:  "./4.png " }
+  ];
+  constructor(){
+   ngOnInit() {
+
+        }
+
+  }
+}
+
+export class AppComponent  {
+
+}
+
+
+
+
+
+

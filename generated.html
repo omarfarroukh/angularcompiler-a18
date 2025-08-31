@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List with Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        .content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .product-list {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-list h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #ecf0f1;
+        }
+
+        .product-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: #3498db;
+        }
+
+        .product-item.active {
+            background-color: #e1f5fe;
+            border-color: #039be5;
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-right: 15px;
+            background-color: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+
+        .product-info {
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .product-detail {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .product-detail h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+            width: 100%;
+        }
+
+        .detail-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-color: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #7f8c8d;
+        }
+
+        .detail-name {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .detail-price {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .detail-id {
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .no-selection {
+            color: #7f8c8d;
+            font-style: italic;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+
+            .product-list, .product-detail {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Product Catalog</h1>
+        <p class="subtitle">Click on a product to view details</p>
+    </header>
+
+    <div class="content">
+        <div class="product-list">
+            <h2>Products</h2>
+            <div id="product-list-container">
+                <!-- Product list will be generated here -->
+            </div>
+        </div>
+
+        <div class="product-detail">
+            <h2>Product Details</h2>
+            <div id="product-detail-container">
+                <div class="no-selection">Please select a product to view details</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        // Sample product data
+        const products = [
+            { id: 1, name: "Apple iPhone 13", price: 799, image: "1.png" },
+            { id: 2, name: "Samsung Galaxy S22", price: 849, image: "2.png" },
+            { id: 3, name: "Google Pixel 6", price: 699, image: "3.png" },
+            { id: 4, name: "Sony WH-1000XM4", price: 349, image: "4.png" },
+            { id: 5, name: "MacBook Air M1", price: 999, image: "5.png" },
+            { id: 6, name: "iPad Pro", price: 1099, image: "6.png" },
+            { id: 7, name: "Apple Watch Series 7", price: 399, image: "7.png" },
+            { id: 8, name: "AirPods Pro", price: 249, image: "8.png" }
+        ];
+
+        // Function to render product list
+        function renderProductList() {
+            const container = document.getElementById('product-list-container');
+            container.innerHTML = '';
+
+            products.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product-item';
+                productElement.dataset.id = product.id;
+
+                productElement.innerHTML = `
+                    <div class="product-image">${product.id}</div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">$${product.price}</div>
+                    </div>
+                `;
+
+                productElement.addEventListener('click', () => {
+                    // Remove active class from all items
+                    document.querySelectorAll('.product-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // Add active class to clicked item
+                    productElement.classList.add('active');
+
+                    // Show product details
+                    showProductDetail(product.id);
+                });
+
+                container.appendChild(productElement);
+            });
+        }
+
+        // Function to show product details
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            const container = document.getElementById('product-detail-container');
+
+            if (product) {
+                container.innerHTML = `
+                    <div class="detail-image">${product.id}</div>
+                    <h3 class="detail-name">${product.name}</h3>
+                    <div class="detail-price">$${product.price}</div>
+                    <div class="detail-id">Product ID: ${product.id}</div>
+                    <p>This is a detailed description of the ${product.name}. It's an excellent product with many great features that customers love.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget felis eget urna ultrices ultricies.</p>
+                `;
+            } else {
+                container.innerHTML = '<div class="no-selection">Product not found</div>';
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProductList();
+
+            // Select first product by default
+            if (products.length > 0) {
+                const firstProduct = document.querySelector('.product-item');
+                if (firstProduct) {
+                    firstProduct.classList.add('active');
+                    showProductDetail(products[0].id);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

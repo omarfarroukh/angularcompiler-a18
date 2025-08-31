@@ -1,0 +1,79 @@
+package AST;
+
+import Antlr.BaseVisitor;
+
+import java.util.List;
+
+public class returnStatement extends ASTNode {
+   public LiteChain liteChain;
+    public String string,return1;
+    public String id;
+    public Integer decimal;
+    public Array array;
+
+    public String getReturn1() {
+        return return1;
+    }
+
+    public void setReturn1(String return1) {
+        this.return1 = return1;
+    }
+
+    public returnStatement() {
+        super("return Statement");
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public Integer getDecimal() {
+        return decimal;
+    }
+
+    public void setDecimal(Integer decimal) {
+        this.decimal = decimal;
+    }
+
+    public LiteChain getLiteChain() {
+        return liteChain;
+    }
+
+    public void setLiteChain(LiteChain liteChain) {
+        this.liteChain = liteChain;
+    }
+
+    public String getString() {
+        return string;
+    }
+
+    public void setString(String string) {
+        this.string = string;
+    }
+
+    public Array getArray() {
+        return array;
+    }
+
+    public void setArray(Array array) {
+        this.array = array;
+    }
+
+    @Override
+    public String toString() {
+      StringBuilder stringBuilder = new StringBuilder("return statement: {");
+        stringBuilder.append(liteChain).append(",");
+        stringBuilder.append("id").append(id);
+        stringBuilder.append(string).append(",");      ;
+        stringBuilder.append(decimal).append(",");
+        stringBuilder.append(array);
+
+        stringBuilder.append("}");
+        return stringBuilder.toString();
+    }
+
+}

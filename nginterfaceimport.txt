@@ -1,0 +1,30 @@
+import { Component, OnInit } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { ActivatedRoute } from "@angular/router";
+
+@Component({
+  selector: "app-product-detail",
+  imports: [CommonModule],
+  template: `
+    <div class="container">
+      <div *ngIf="product" class="product-detail" [routerLink]="['/product', product.id]" >
+      </div>
+    </div>
+  `,
+  styleUrls: ["./product-detail.component.css"]
+})
+export class ProductDetailComponent implements OnInit {
+  constructor(private route: ActivatedRoute) {}
+  ngOnInit() {
+    const productId = Number(this.route.snapshot.paramMap.get("id"));
+    this.product = this.getProductById(productId);
+  }
+  getProductById(id: number) {
+    const products = [
+      { id: 1, name: "Apple", price: 11, image: "./1.png" },
+    ];
+    return products.find(product => product.id === id);
+  }
+
+
+}
